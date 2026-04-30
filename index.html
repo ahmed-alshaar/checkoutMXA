@@ -217,10 +217,34 @@
                 </div>
               </div>
               <div
-                class="bg-brand-dark-bg rounded-lg p-3 flex items-center gap-3">
+                class="bg-brand-dark-bg rounded-lg p-3 flex items-center gap-3 mb-3">
                 <i class="fa-solid fa-shield-halved text-green-400 text-sm"></i>
                 <p class="text-[10px] text-brand-secondary">PCI-DSS compliant
                   secure processing</p>
+              </div>
+              <div id="credit-card-form" class="hidden space-y-3 pt-2">
+                <div>
+                  <label class="text-xs text-brand-secondary mb-1.5 block">Card Number</label>
+                  <input type="text" placeholder="1234 5678 9012 3456" maxlength="19"
+                    class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-xs text-brand-secondary mb-1.5 block">Expiry Date</label>
+                    <input type="text" placeholder="MM/YY" maxlength="5"
+                      class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
+                  </div>
+                  <div>
+                    <label class="text-xs text-brand-secondary mb-1.5 block">CVV</label>
+                    <input type="text" placeholder="123" maxlength="4"
+                      class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs text-brand-secondary mb-1.5 block">Cardholder Name</label>
+                  <input type="text" placeholder="John Doe"
+                    class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
+                </div>
               </div>
             </div>
             <div id="google-pay-option"
@@ -350,9 +374,9 @@
               <p class="text-[10px] text-brand-secondary">24/7 Support</p>
             </div>
           </div><button id="pay-with-apple-pay-btn"
-            class="w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold py-3 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center text-sm leading-[18px]"><i
-              id="ih7ate"
-              class="fa-brands fa-apple-pay text-[38px]"></i></button>
+            class="w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]">
+            <i class="fa-brands fa-apple-pay text-[38px]"></i>
+          </button>
           <div id="alternative-payment-notice" class="text-center mb-4">
             <p class="text-xs text-brand-secondary">or choose another payment
               method above</p>
@@ -396,6 +420,7 @@
       {
         const paymentOptions = document.querySelectorAll('.payment-option');
         const payButton = document.getElementById('pay-with-apple-pay-btn');
+        const creditCardForm = document.getElementById('credit-card-form');
         let selectedMethod = 'apple-pay';
 
         paymentOptions.forEach(option =>
@@ -417,6 +442,8 @@
                 'border-brand-border');
             });
 
+            creditCardForm.classList.add('hidden');
+
             this.classList.remove('border-brand-border');
             this.classList.add('border-brand-accent', 'shadow-lg',
               'shadow-brand-accent/20');
@@ -430,26 +457,27 @@
             if (this.id === 'credit-card-option')
             {
               selectedMethod = 'credit-card';
+              creditCardForm.classList.remove('hidden');
               payButton.innerHTML =
-                '<i class="fa-solid fa-credit-card text-3xl"></i>';
+                '<i class="fa-solid fa-lock mr-2"></i><span>Pay $88.00</span>';
               payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center';
+                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
             }
             else if (this.id === 'google-pay-option')
             {
               selectedMethod = 'google-pay';
               payButton.innerHTML =
-                '<i class="fa-brands fa-google-pay text-5xl"></i>';
+                '<i class="fa-brands fa-google-pay text-[38px]"></i>';
               payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center';
+                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
             }
             else if (this.id === 'apple-pay-option')
             {
               selectedMethod = 'apple-pay';
               payButton.innerHTML =
-                '<i class="fa-brands fa-apple-pay text-5xl"></i>';
+                '<i class="fa-brands fa-apple-pay text-[38px]"></i>';
               payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center';
+                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
             }
           });
         });
@@ -468,7 +496,7 @@
           }
           else if (selectedMethod === 'credit-card')
           {
-            // Navigate to credit card form
+            // Process credit card payment
           }
         });
       });
