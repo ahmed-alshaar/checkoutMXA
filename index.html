@@ -1,506 +1,289 @@
+<!DOCTYPE html>
 <html>
-
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Method</title>
+    <title>Apple Pay Confirmation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
-      rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest' };</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script>
-      window.FontAwesomeConfig = {
-        autoReplaceSvg: 'nest'
-      };
-    </script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"
-      crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous" referrerpolicy="no-referrer">
-    <script>
-      tailwind.config = {
-        theme:
-        {
-          extend:
-          {
-            fontFamily:
-            {
-              inter: ['Inter', 'sans-serif'],
-            },
-            colors:
-            {
-              'brand-dark-bg': '#1e2027',
-              'brand-sidebar': '#282a33',
-              'brand-card': '#2f323d',
-              'brand-primary': '#a0a7f7',
-              'brand-secondary': '#8b949e',
-              'brand-accent': '#6c77d9',
-              'brand-border': '#3a3e4a',
-            },
-          }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark-bg': '#1e2027',
+                        'brand-sidebar': '#282a33',
+                        'brand-card': '#2f323d',
+                        'brand-primary': '#a0a7f7',
+                        'brand-secondary': '#8b949e',
+                        'brand-accent': '#6c77d9',
+                        'brand-border': '#3a3e4a',
+                    },
+                }
+            }
         }
-      }
     </script>
-    <style>
-      ::-webkit-scrollbar
-      {
-        display: none;
-      }
-    </style>
-  </head>
-
-  <body class="bg-brand-dark-bg font-inter text-white antialiased">
-    <div id="mobile-app-container"
-      class="flex flex-col h-[840px] w-full max-w-[375px] mx-auto">
-      <header id="mobile-header"
-        class="flex-shrink-0 px-4 py-3 border-b border-brand-border">
-        <div class="flex items-center justify-between"><button
-            class="text-brand-secondary hover:text-white transition-colors duration-200 p-1"><i
-              class="fa-solid fa-arrow-left text-lg"></i></button>
-          <div id="logo-section" class="flex items-center gap-2">
-            <div
-              class="w-7 h-7 bg-gradient-to-tr from-brand-primary to-purple-500 rounded-lg flex items-center justify-center">
-              <i class="fa-solid fa-cube text-white text-sm"></i></div>
-            <h1 class="text-lg font-bold text-gray-200">VFX Suite</h1>
-          </div><button
-            class="text-brand-secondary hover:text-white transition-colors duration-200 p-1"><i
-              class="fa-solid fa-xmark text-lg"></i></button>
-        </div>
-      </header>
-      <main id="mobile-content" class="flex-1 overflow-y-auto">
-        <div class="p-4 pb-20">
-          <div id="payment-hero-section" class="text-center mb-5 pt-2">
-            <h2 class="text-2xl font-bold text-white mb-2">Complete Your Payment
-            </h2>
-            <p class="text-sm text-brand-secondary px-2">Add billing address and
-              payment method</p>
-          </div>
-          <div id="navigation-tabs-section" class="mb-5"></div>
-          <div id="payment-amount-summary"
-            class="bg-gradient-to-r from-brand-accent/20 to-purple-500/20 border border-brand-accent/30 rounded-xl p-4 mb-5">
+    <style>::-webkit-scrollbar { display: none;}</style>
+</head>
+<body class="bg-brand-dark-bg font-inter text-white antialiased">
+    <div id="mobile-app-container" class="flex flex-col h-[840px] w-full max-w-[375px] mx-auto">
+        
+        <header id="mobile-header" class="flex-shrink-0 px-4 py-3 border-b border-brand-border">
             <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs text-brand-secondary mb-1">Total Amount</p>
-                <h3 class="text-2xl font-bold text-white">$88.00</h3>
-              </div>
-              <div
-                class="w-12 h-12 bg-brand-accent/30 rounded-full flex items-center justify-center">
-                <i
-                  class="fa-solid fa-dollar-sign text-brand-primary text-xl"></i>
-              </div>
+                <button class="text-brand-secondary hover:text-white transition-colors duration-200 p-1">
+                    <i class="fa-solid fa-arrow-left text-lg"></i>
+                </button>
+                <div id="logo-section" class="flex items-center gap-2">
+                    <div class="w-7 h-7 bg-gradient-to-tr from-brand-primary to-purple-500 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-cube text-white text-sm"></i>
+                    </div>
+                    <h1 class="text-lg font-bold text-gray-200">VFX Suite</h1>
+                </div>
+                <button class="text-brand-secondary hover:text-white transition-colors duration-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
-            <p class="text-[10px] text-brand-secondary mt-2">Professional Plan -
-              Annual Subscription</p>
-          </div>
-          <div id="billing-address-section" class="mb-5">
-            <h3
-              class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-location-dot text-brand-primary"></i>
-              Billing Address
-            </h3>
-            <div class="space-y-3">
-              <div><label class="text-xs text-brand-secondary mb-1.5 block">Full
-                  Name</label><input type="text" placeholder="John Doe"
-                  class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-              </div>
-              <div><label
-                  class="text-xs text-brand-secondary mb-1.5 block">Street
-                  Address</label><input type="text"
-                  placeholder="123 Main Street"
-                  class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div><label
-                    class="text-xs text-brand-secondary mb-1.5 block">ZIP /
-                    Postal Code</label><input type="text" placeholder="10001"
-                    class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                </div>
-                <div><label
-                    class="text-xs text-brand-secondary mb-1.5 block">City</label><input
-                    type="text" placeholder="New York"
-                    class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                </div>
-                <div><label
-                    class="text-xs text-brand-secondary mb-1.5 block">State /
-                    Province</label><input type="text" placeholder="NY"
-                    class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                </div>
-                <div><label
-                    class="text-xs text-brand-secondary mb-1.5 block">Country</label><select
-                    id="country-select"
-                    class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-2.5 text-white focus:border-brand-accent focus:outline-none transition-colors text-sm pl-2 pr-3 items-center text-center mr-px">
-                    <option value="US" id="iy5hh">United States (USD)</option>
-                    <option value="CA">Canada (CAD)</option>
-                    <option value="GB" id="i06k8">United Kingdom (GBP)</option>
-                    <option value="AU">Australia (AUD)</option>
-                    <option value="NZ">New Zealand (NZD)</option>
-                    <option value="DE">Germany (EUR)</option>
-                    <option value="FR">France (EUR)</option>
-                    <option value="IT">Italy (EUR)</option>
-                    <option value="ES">Spain (EUR)</option>
-                    <option value="NL">Netherlands (EUR)</option>
-                    <option value="BE">Belgium (EUR)</option>
-                    <option value="AT" id="iyakh">Austria (EUR)</option>
-                    <option value="IE">Ireland (EUR)</option>
-                    <option value="PT">Portugal (EUR)</option>
-                    <option value="GR">Greece (EUR)</option>
-                    <option value="FI">Finland (EUR)</option>
-                    <option value="SE" id="i7frvi">Sweden (SEK)</option>
-                    <option value="NO">Norway (NOK)</option>
-                    <option value="DK">Denmark (DKK)</option>
-                    <option value="CH">Switzerland (CHF)</option>
-                    <option value="PL">Poland (PLN)</option>
-                    <option value="CZ" id="iuuqg8">Czech Republic (CZK)</option>
-                    <option value="HU">Hungary (HUF)</option>
-                    <option value="RO">Romania (RON)</option>
-                    <option value="JP">Japan (JPY)</option>
-                    <option value="CN">China (CNY)</option>
-                    <option value="KR">South Korea (KRW)</option>
-                    <option value="IN">India (INR)</option>
-                    <option value="SG">Singapore (SGD)</option>
-                    <option value="HK">Hong Kong (HKD)</option>
-                    <option value="MY">Malaysia (MYR)</option>
-                    <option value="TH">Thailand (THB)</option>
-                    <option value="ID">Indonesia (IDR)</option>
-                    <option value="PH">Philippines (PHP)</option>
-                    <option value="VN">Vietnam (VND)</option>
-                    <option value="BR" id="iqzn1k">Brazil (BRL)</option>
-                    <option value="MX">Mexico (MXN)</option>
-                    <option value="AR">Argentina (ARS)</option>
-                    <option value="CL">Chile (CLP)</option>
-                    <option value="CO">Colombia (COP)</option>
-                    <option value="ZA">South Africa (ZAR)</option>
-                    <option value="NG">Nigeria (NGN)</option>
-                    <option value="EG">Egypt (EGP)</option>
-                    <option value="KE">Kenya (KES)</option>
-                    <option value="AE">United Arab Emirates (AED)</option>
-                    <option value="SA">Saudi Arabia (SAR)</option>
-                    <option value="IL" id="iaourk">Israel (ILS)</option>
-                    <option value="TR">Turkey (TRY)</option>
-                    <option value="RU" id="iqij45">Russia (RUB)</option>
-                    <option value="UA">Ukraine (UAH)</option>
-                  </select></div>
-              </div>
-            </div>
-          </div>
-          <div class="border-t border-brand-border my-5"></div>
-          <div id="payment-method-header" class="mb-4">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2"><i
-                class="fa-solid fa-credit-card text-brand-primary"></i>
-              Payment Method
-            </h3>
-          </div>
-          <div id="payment-methods-section" class="space-y-3 mb-5">
-            <div id="credit-card-option"
-              class="payment-option bg-brand-card border-2 border-brand-border rounded-xl p-4 cursor-pointer transition-all hover:border-brand-accent/50">
-              <div class="flex items-start gap-3 mb-3">
-                <div
-                  class="w-12 h-12 bg-brand-sidebar rounded-lg flex items-center justify-center flex-shrink-0">
-                  <i
-                    class="fa-solid fa-credit-card text-brand-primary text-xl"></i>
-                </div>
-                <div class="flex-1">
-                  <h4 class="text-sm font-bold text-white mb-1">Credit Card</h4>
-                  <p class="text-xs text-brand-secondary">Visa, Mastercard, Amex
-                  </p>
-                </div>
-                <div
-                  class="radio-indicator w-5 h-5 rounded-full border-2 border-brand-border flex items-center justify-center flex-shrink-0">
-                  <div
-                    class="radio-dot w-2.5 h-2.5 bg-brand-accent rounded-full hidden">
-                  </div>
-                </div>
-              </div>
-              <div
-                class="bg-brand-dark-bg rounded-lg p-3 flex items-center gap-3 mb-3">
-                <i class="fa-solid fa-shield-halved text-green-400 text-sm"></i>
-                <p class="text-[10px] text-brand-secondary">PCI-DSS compliant
-                  secure processing</p>
-              </div>
-              <div id="credit-card-form" class="hidden space-y-3 pt-2">
-                <div>
-                  <label class="text-xs text-brand-secondary mb-1.5 block">Card Number</label>
-                  <input type="text" placeholder="1234 5678 9012 3456" maxlength="19"
-                    class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="text-xs text-brand-secondary mb-1.5 block">Expiry Date</label>
-                    <input type="text" placeholder="MM/YY" maxlength="5"
-                      class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                  </div>
-                  <div>
-                    <label class="text-xs text-brand-secondary mb-1.5 block">CVV</label>
-                    <input type="text" placeholder="123" maxlength="4"
-                      class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                  </div>
-                </div>
-                <div>
-                  <label class="text-xs text-brand-secondary mb-1.5 block">Cardholder Name</label>
-                  <input type="text" placeholder="John Doe"
-                    class="w-full bg-brand-sidebar border border-brand-border rounded-lg px-3 py-2.5 text-sm text-white placeholder-brand-secondary focus:border-brand-accent focus:outline-none transition-colors">
-                </div>
-              </div>
-            </div>
-            <div id="google-pay-option"
-              class="payment-option bg-brand-card border-2 border-brand-border rounded-xl p-4 cursor-pointer transition-all hover:border-brand-accent/50">
-              <div class="flex items-start gap-3 mb-3">
-                <div
-                  class="w-12 h-12 bg-brand-sidebar rounded-lg flex items-center justify-center flex-shrink-0">
-                  <i
-                    class="fa-brands fa-google-pay text-brand-primary text-2xl"></i>
-                </div>
-                <div class="flex-1">
-                  <h4 class="text-sm font-bold text-white mb-1">Google Pay</h4>
-                  <p class="text-xs text-brand-secondary">Fast &amp; secure
-                    checkout</p>
-                </div>
-                <div
-                  class="radio-indicator w-5 h-5 rounded-full border-2 border-brand-border flex items-center justify-center flex-shrink-0">
-                  <div
-                    class="radio-dot w-2.5 h-2.5 bg-brand-accent rounded-full hidden">
-                  </div>
-                </div>
-              </div>
-              <div class="bg-brand-dark-bg rounded-lg p-3">
-                <div class="flex items-center gap-2 mb-1.5"><i
-                    class="fa-solid fa-mobile-screen text-brand-primary text-xs"></i>
-                  <p class="text-[10px] text-brand-secondary">Supported on
-                    Android devices</p>
-                </div>
-                <div class="flex items-center gap-2"><i
-                    class="fa-solid fa-globe text-brand-primary text-xs"></i>
-                  <p class="text-[10px] text-brand-secondary">Chrome &amp; Edge
-                    browsers</p>
-                </div>
-              </div>
-            </div>
-            <div id="apple-pay-option"
-              class="payment-option bg-brand-card border-2 border-brand-accent rounded-xl p-4 cursor-pointer transition-all shadow-lg shadow-brand-accent/20">
-              <div class="flex items-start gap-3 mb-3">
-                <div
-                  class="w-12 h-12 bg-gradient-to-br from-brand-accent to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <i class="fa-brands fa-apple-pay text-white text-2xl"></i>
-                </div>
-                <div class="flex-1">
-                  <h4 class="text-sm font-bold text-white mb-1">Apple Pay</h4>
-                  <p class="text-xs text-green-400">Recommended</p>
-                </div>
-                <div
-                  class="radio-indicator w-5 h-5 rounded-full border-2 border-brand-accent flex items-center justify-center flex-shrink-0">
-                  <div
-                    class="radio-dot w-2.5 h-2.5 bg-brand-accent rounded-full">
-                  </div>
-                </div>
-              </div>
-              <div class="bg-brand-dark-bg rounded-lg p-3 mb-3">
-                <div class="flex items-center gap-2 mb-1.5"><i
-                    class="fa-brands fa-apple text-brand-primary text-xs"></i>
-                  <p class="text-[10px] text-brand-secondary">iPhone, iPad, Mac,
-                    Apple Watch</p>
-                </div>
-                <div class="flex items-center gap-2"><i
-                    class="fa-solid fa-globe text-brand-primary text-xs"></i>
-                  <p class="text-[10px] text-brand-secondary">Safari browser
-                    required</p>
-                </div>
-              </div>
-              <div
-                class="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 rounded-lg p-2.5 flex items-center gap-2">
-                <i class="fa-solid fa-fingerprint text-green-400 text-sm"></i>
-                <p class="text-[10px] text-green-300">Touch ID / Face ID
-                  authentication</p>
-              </div>
-            </div>
-          </div>
-          <div id="save-payment-method-section"
-            class="bg-brand-card border border-brand-border rounded-xl p-4 mb-5">
-            <label class="flex items-start gap-3 cursor-pointer">
-              <div class="relative flex-shrink-0"><input type="checkbox"
-                  id="save-payment-checkbox" class="sr-only peer">
-                <div
-                  class="w-11 h-6 bg-brand-sidebar border-2 border-brand-border rounded-full peer-checked:bg-brand-accent peer-checked:border-brand-accent transition-all duration-300">
-                </div>
-                <div
-                  class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5">
-                </div>
-              </div>
-              <div class="flex-1">
-                <h4 class="text-sm font-semibold text-white mb-1">Save payment
-                  method</h4>
-                <p class="text-xs text-brand-secondary">Securely save this
-                  payment method for faster checkout next time</p>
-              </div>
-            </label></div>
-          <div id="security-notice-section"
-            class="bg-brand-card border border-brand-border rounded-xl p-4 mb-5">
-            <div class="flex items-start gap-3">
-              <div
-                class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-lock text-green-400"></i></div>
-              <div class="flex-1">
-                <h4 class="text-xs font-semibold text-white mb-1.5">Your payment
-                  is secure</h4>
-                <p class="text-[10px] text-brand-secondary leading-relaxed">All
-                  transactions are encrypted and processed through
-                  industry-leading payment gateways. We never store your full
-                  card details.</p>
-              </div>
-            </div>
-          </div>
-          <div id="payment-features-section"
-            class="grid grid-cols-3 gap-2 mb-5">
-            <div
-              class="bg-brand-card border border-brand-border rounded-lg p-3 text-center">
-              <i
-                class="fa-solid fa-shield-check text-brand-primary text-xl mb-2"></i>
-              <p class="text-[10px] text-brand-secondary">256-bit SSL</p>
-            </div>
-            <div
-              class="bg-brand-card border border-brand-border rounded-lg p-3 text-center">
-              <i
-                class="fa-solid fa-rotate-left text-brand-primary text-xl mb-2"></i>
-              <p class="text-[10px] text-brand-secondary">Easy Refunds</p>
-            </div>
-            <div
-              class="bg-brand-card border border-brand-border rounded-lg p-3 text-center">
-              <i
-                class="fa-solid fa-headset text-brand-primary text-xl mb-2"></i>
-              <p class="text-[10px] text-brand-secondary">24/7 Support</p>
-            </div>
-          </div><button id="pay-with-apple-pay-btn"
-            class="w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]">
-            <i class="fa-brands fa-apple-pay text-[38px]"></i>
-          </button>
-          <div id="alternative-payment-notice" class="text-center mb-4">
-            <p class="text-xs text-brand-secondary">or choose another payment
-              method above</p>
-          </div>
-          <div id="trust-indicators"
-            class="flex items-center justify-center gap-4 mb-4">
-            <div class="flex items-center gap-1.5"><i
-                class="fa-solid fa-lock text-brand-primary text-sm"></i><span
-                class="text-[10px] text-brand-secondary">Secure Payment</span>
-            </div>
-            <div class="flex items-center gap-1.5"><i
-                class="fa-solid fa-clock text-brand-primary text-sm"></i><span
-                class="text-[10px] text-brand-secondary">Instant Access</span>
-            </div>
-          </div>
-          <div id="accepted-cards-section"
-            class="flex items-center justify-center gap-3"><i
-              class="fa-brands fa-cc-visa text-2xl text-brand-secondary"></i><i
-              class="fa-brands fa-cc-mastercard text-2xl text-brand-secondary"></i><i
-              class="fa-brands fa-cc-amex text-2xl text-brand-secondary"></i><i
-              class="fa-brands fa-cc-discover text-2xl text-brand-secondary"></i>
-          </div>
-        </div>
-      </main>
-      <div id="mobile-footer"
-        class="flex-shrink-0 p-4 border-t border-brand-border bg-brand-dark-bg">
-        <div class="text-center">
-          <p class="text-[10px] text-brand-secondary mb-2">
-            By continuing, you agree to our
-            <span class="text-brand-primary font-medium">Terms of Service</span>
-            and
-            <span class="text-brand-primary font-medium">Privacy Policy</span>
-          </p>
-          <p class="text-[10px] text-brand-secondary">Questions? <span
-              class="text-brand-primary font-medium">Contact Support</span></p>
-        </div>
-      </div>
-    </div>
-    <script>
-      window.addEventListener('load', function()
-      {
-        const paymentOptions = document.querySelectorAll('.payment-option');
-        const payButton = document.getElementById('pay-with-apple-pay-btn');
-        const creditCardForm = document.getElementById('credit-card-form');
-        let selectedMethod = 'apple-pay';
+        </header>
 
-        paymentOptions.forEach(option =>
-        {
-          option.addEventListener('click', function()
-          {
-            paymentOptions.forEach(opt =>
-            {
-              opt.classList.remove('border-brand-accent',
-                'shadow-lg', 'shadow-brand-accent/20');
-              opt.classList.add('border-brand-border');
-              const radioDot = opt.querySelector('.radio-dot');
-              const radioIndicator = opt.querySelector(
-                '.radio-indicator');
-              radioDot.classList.add('hidden');
-              radioIndicator.classList.remove(
-                'border-brand-accent');
-              radioIndicator.classList.add(
-                'border-brand-border');
+        <main id="mobile-content" class="flex-1 overflow-y-auto">
+            <div class="p-4 pb-20">
+                
+                <div id="apple-pay-sheet-hero" class="text-center mb-5 pt-2">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-accent to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-brands fa-apple-pay text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-2">Confirm Payment</h2>
+                    <p class="text-sm text-brand-secondary px-2">Review your details and confirm</p>
+                </div>
+
+                <div id="navigation-tabs-section" class="mb-5">
+                    <div class="bg-brand-card rounded-xl p-1 flex gap-1">
+                        <button id="nav-subscription" class="flex-1 py-2 text-[10px] font-semibold rounded-lg bg-brand-accent text-white transition-all">
+                            Subscription
+                        </button>
+                        <button id="nav-payment" class="flex-1 py-2 text-[10px] font-semibold rounded-lg text-brand-secondary hover:text-white transition-all">
+                            Payment
+                        </button>
+                        <button id="nav-billing" class="flex-1 py-2 text-[10px] font-semibold rounded-lg text-brand-secondary hover:text-white transition-all">
+                            Billing
+                        </button>
+                        <button id="nav-settings" class="flex-1 py-2 text-[10px] font-semibold rounded-lg text-brand-secondary hover:text-white transition-all">
+                            Settings
+                        </button>
+                    </div>
+                </div>
+
+                <div id="merchant-info-section" class="bg-brand-card border border-brand-border rounded-xl p-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-tr from-brand-primary to-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-cube text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-white mb-0.5">VFX Suite Pro</h3>
+                            <p class="text-xs text-brand-secondary">Professional Subscription</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-card-section" class="bg-brand-card border border-brand-border rounded-xl p-4 mb-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-semibold text-brand-secondary uppercase tracking-wide">Payment Method</h4>
+                        <i class="fa-solid fa-check-circle text-green-400 text-sm"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-cc-visa text-white text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white mb-0.5">Visa •••• 4242</p>
+                            <p class="text-xs text-brand-secondary">Expires 12/25</p>
+                        </div>
+                        <button class="text-brand-primary text-xs font-medium">Change</button>
+                    </div>
+                </div>
+
+                <div id="contact-info-section" class="bg-brand-card border border-brand-border rounded-xl p-4 mb-4">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-xs font-semibold text-brand-secondary uppercase tracking-wide">Shipping Contact</h4>
+                            <button class="text-brand-primary text-xs font-medium">Edit</button>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-user text-brand-primary text-xs mt-0.5"></i>
+                                <div>
+                                    <p class="text-sm text-white font-medium">John Anderson</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-envelope text-brand-primary text-xs mt-0.5"></i>
+                                <div>
+                                    <p class="text-sm text-white">john.anderson@email.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-phone text-brand-primary text-xs mt-0.5"></i>
+                                <div>
+                                    <p class="text-sm text-white">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-brand-border pt-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-xs font-semibold text-brand-secondary uppercase tracking-wide">Billing Address</h4>
+                            <button class="text-brand-primary text-xs font-medium">Edit</button>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-brand-primary text-xs mt-0.5"></i>
+                            <div>
+                                <p class="text-sm text-white leading-relaxed">
+                                    123 Design Avenue<br>
+                                    San Francisco, CA 94102<br>
+                                    United States
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="order-summary-section" class="bg-brand-card border border-brand-border rounded-xl p-4 mb-4">
+                    <h4 class="text-xs font-semibold text-brand-secondary uppercase tracking-wide mb-3">Order Summary</h4>
+                    
+                    <div class="space-y-2.5 mb-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-brand-secondary">Professional Plan (Annual)</span>
+                            <span class="text-sm text-white font-medium">$79.99</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-brand-secondary">Tax</span>
+                            <span class="text-sm text-white font-medium">$8.01</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-brand-border pt-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base font-bold text-white">Total</span>
+                            <span class="text-xl font-bold text-white">$88.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-token-section" class="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 rounded-xl p-4 mb-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-shield-check text-green-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xs font-semibold text-green-300 mb-1.5">Secure Payment Token</h4>
+                            <p class="text-[10px] text-brand-secondary leading-relaxed mb-2">Your payment information is tokenized and encrypted. No card details are shared with the merchant.</p>
+                            <div class="bg-brand-dark-bg/50 rounded-lg px-3 py-2 font-mono text-[10px] text-green-400">
+                                tok_1Pq7xK2eZvKYlo2C8yH4bN3m
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="confirmation-instruction-section" class="bg-gradient-to-r from-brand-accent/20 to-purple-500/20 border border-brand-accent/30 rounded-xl p-4 mb-4">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-brand-accent/30 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-fingerprint text-brand-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">Double-Click to Pay</h4>
+                        <p class="text-xs text-brand-secondary mb-3 px-2">Press the side button twice to confirm your payment with Face ID or Touch ID</p>
+                        <div class="flex items-center justify-center gap-2 text-[10px] text-brand-primary">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Hold near your device</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="authentication-options-section" class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-3 text-center">
+                        <i class="fa-solid fa-face-smile text-brand-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-semibold text-white mb-0.5">Face ID</p>
+                        <p class="text-[10px] text-brand-secondary">Quick & Secure</p>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-3 text-center">
+                        <i class="fa-solid fa-fingerprint text-brand-primary text-2xl mb-2"></i>
+                        <p class="text-xs font-semibold text-white mb-0.5">Touch ID</p>
+                        <p class="text-[10px] text-brand-secondary">Fast Payment</p>
+                    </div>
+                </div>
+
+                <button id="confirm-payment-btn" class="w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-4 rounded-full hover:opacity-90 transition-all shadow-lg mb-3 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-apple text-xl"></i>
+                    <span>Confirm with Side Button</span>
+                </button>
+
+                <div id="fallback-link-section" class="text-center mb-4">
+                    <button class="text-brand-primary text-sm font-medium hover:text-brand-accent transition-colors">
+                        Use a different payment method
+                    </button>
+                </div>
+
+                <div id="security-badges-section" class="flex items-center justify-center gap-4 mb-4">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-brand-primary text-sm"></i>
+                        <span class="text-[10px] text-brand-secondary">256-bit Encryption</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-brand-primary text-sm"></i>
+                        <span class="text-[10px] text-brand-secondary">PCI Compliant</span>
+                    </div>
+                </div>
+
+                <div id="apple-pay-terms-section" class="bg-brand-card border border-brand-border rounded-xl p-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-info-circle text-brand-primary text-sm mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-[10px] text-brand-secondary leading-relaxed">
+                                By confirming this payment, you authorize VFX Suite to charge your selected payment method. Your subscription will auto-renew annually unless cancelled. You can manage your subscription anytime in Account Settings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <div id="mobile-footer" class="flex-shrink-0 p-4 border-t border-brand-border bg-brand-dark-bg">
+            <div class="text-center">
+                <p class="text-[10px] text-brand-secondary mb-2">
+                    Protected by Apple Pay secure element technology
+                </p>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-apple text-brand-secondary text-sm"></i>
+                    <p class="text-[10px] text-brand-secondary">Apple Pay Privacy Policy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const confirmBtn = document.getElementById('confirm-payment-btn');
+            const fallbackLink = document.querySelector('#fallback-link-section button');
+
+            confirmBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i><span>Processing...</span>';
+                this.classList.add('opacity-75');
+                this.disabled = true;
             });
 
-            creditCardForm.classList.add('hidden');
-
-            this.classList.remove('border-brand-border');
-            this.classList.add('border-brand-accent', 'shadow-lg',
-              'shadow-brand-accent/20');
-            const radioDot = this.querySelector('.radio-dot');
-            const radioIndicator = this.querySelector(
-              '.radio-indicator');
-            radioDot.classList.remove('hidden');
-            radioIndicator.classList.remove('border-brand-border');
-            radioIndicator.classList.add('border-brand-accent');
-
-            if (this.id === 'credit-card-option')
-            {
-              selectedMethod = 'credit-card';
-              creditCardForm.classList.remove('hidden');
-              payButton.innerHTML =
-                '<i class="fa-solid fa-lock mr-2"></i><span>Pay $88.00</span>';
-              payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
-            }
-            else if (this.id === 'google-pay-option')
-            {
-              selectedMethod = 'google-pay';
-              payButton.innerHTML =
-                '<i class="fa-brands fa-google-pay text-[38px]"></i>';
-              payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
-            }
-            else if (this.id === 'apple-pay-option')
-            {
-              selectedMethod = 'apple-pay';
-              payButton.innerHTML =
-                '<i class="fa-brands fa-apple-pay text-[38px]"></i>';
-              payButton.className =
-                'w-full bg-gradient-to-r from-brand-accent to-purple-500 text-white font-bold text-base py-3.5 rounded-full hover:opacity-90 transition-all shadow-lg mb-4 flex items-center justify-center h-[52px]';
-            }
-          });
+            fallbackLink.addEventListener('click', function() {
+                // Would navigate back to payment method selection
+            });
         });
-
-        payButton.addEventListener('click', function()
-        {
-          const savePayment = document.getElementById(
-            'save-payment-checkbox').checked;
-          if (selectedMethod === 'apple-pay')
-          {
-            // Apple Pay would trigger native sheet here
-          }
-          else if (selectedMethod === 'google-pay')
-          {
-            // Google Pay would trigger native sheet here
-          }
-          else if (selectedMethod === 'credit-card')
-          {
-            // Process credit card payment
-          }
-        });
-      });
     </script>
-  </body>
-
+</body>
 </html>
